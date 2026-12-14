@@ -27,8 +27,9 @@ function getDbConfig() {
     return null;
   }
 
-  // On Render, localhost/127.0.0.1 cannot host a local MySQL daemon; fall back to in-memory mode
-  if (process.env.RENDER && (host === '127.0.0.1' || host === 'localhost')) {
+  // On Render or with example placeholders, fall back cleanly to in-memory mode
+  const isPlaceholderHost = host === 'your-cloud-mysql-host' || host.startsWith('your-');
+  if (isPlaceholderHost || (process.env.RENDER && (host === '127.0.0.1' || host === 'localhost'))) {
     return null;
   }
 
