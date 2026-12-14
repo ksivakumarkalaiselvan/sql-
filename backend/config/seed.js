@@ -124,6 +124,8 @@ async function initializeDatabase() {
     ...(config.port ? { port: config.port } : {}),
     user: config.user,
     password: config.password,
+    connectTimeout: config.connectTimeout || 8000,
+    ...(config.ssl ? { ssl: config.ssl } : {}),
     allowPublicKeyRetrieval: config.allowPublicKeyRetrieval
   });
 
@@ -131,6 +133,11 @@ async function initializeDatabase() {
     await bootstrapConn.query(
       `CREATE DATABASE IF NOT EXISTS \`${config.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
     );
+  } catch (err) {
+    // Some managed MySQL providers restrict CREATE DATABASE when using a pre-created DB name
+    if (err.code !== 'ER_DBACCESS_DENIED_ERROR' && err.code !== 'ER_ACCESS_DENIED_ERROR') {
+      throw err;
+    }
   } finally {
     await bootstrapConn.end();
   }
