@@ -3,7 +3,7 @@
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 const env = require('./env');
-const { getDbConfig, getPool, withTransaction } = require('./db');
+const { validateDatabaseConfig, getPool, withTransaction } = require('./db');
 
 const TABLE_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS admins (
@@ -109,7 +109,7 @@ function addDays(baseDate, days) {
  * default admin, fine setting, and initial sample records on a fresh database.
  */
 async function initializeDatabase() {
-  const config = getDbConfig();
+  const config = validateDatabaseConfig();
   if (!config) {
     return { initialized: false, reason: 'not-configured' };
   }

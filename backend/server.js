@@ -4,7 +4,12 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const env = require('./config/env');
-const { isDatabaseConfigured, testConnection } = require('./config/db');
+const {
+  getDataMode,
+  validateDatabaseConfig,
+  getDbConfig,
+  testConnection
+} = require('./config/db');
 const { initializeDatabase } = require('./config/seed');
 const apiRoutes = require('./routes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
@@ -30,14 +35,41 @@ app.use(express.static(path.resolve(__dirname, '../frontend')));
 
 // Health & readiness endpoint
 app.get('/api/health', async (_req, res) => {
-  const configured = isDatabaseConfigured();
-  const dbStatus = configured ? await testConnection() : { connected: false, error: null };
-  res.json({
-    success: true,
+  let mode;
+  let configError = null;
+  try {
+    mode = getDataMode();
+  } catch (err) {
+    mode = 'invalid';
+    configError = err.message;
+  }
+
+  let dbConfig = null;
+  if (mode === 'mysql') {
+    try {
+      dbConfig = validateDatabaseConfig();
+    } catch (err) {
+      configError = err.message;
+    }
+  } else {
+    dbConfig = getDbConfig();
+  }
+
+  const dbStatus = mode === 'mysql' && dbConfig
+    ? await testConnection()
+    : { connected: false, error: configError };
+
+  const healthy = mode === 'mock-in-memory' || (mode === 'mysql' && dbStatus.connected);
+
+  res.status(healthy ? 200 : 503).json({
+    success: healthy,
     service: 'Smart Library Management System API',
     environment: env.nodeEnv,
-    dataMode: configured ? 'mysql' : 'mock-in-memory',
+    dataMode: mode,
+    databaseConfigured: Boolean(dbConfig),
     databaseConnected: dbStatus.connected,
+    tlsEnabled: Boolean(dbConfig && dbConfig.ssl),
+    ...(dbConfig ? { database: dbConfig.database } : {}),
     ...(dbStatus.error ? { databaseError: dbStatus.error } : {}),
     timestamp: new Date().toISOString()
   });
@@ -60,12 +92,34 @@ app.use('/api', notFoundHandler);
 app.use(errorHandler);
 
 async function startServer() {
-  if (isDatabaseConfigured()) {
+  let mode;
+  try {
+    mode = getDataMode();
+  } catch (err) {
+    console.error(`Startup configuration error: ${err.message}`);
+    process.exit(1);
+  }
+
+  if (mode === 'mysql') {
+    let config;
+    try {
+      config = validateDatabaseConfig();
+    } catch (err) {
+      console.error(`Startup database configuration error: ${err.message}`);
+      process.exit(1);
+    }
+
+    console.log(
+      `MySQL mode active (host: ${config.host}, port: ${config.port || 3306}, database: ${config.database}, tls: ${config.ssl ? 'enabled' : 'disabled'}).`
+    );
+
     try {
       const init = await initializeDatabase();
       console.log(`MySQL connected and initialized (database: ${init.database})`);
     } catch (err) {
-      console.error(`Failed to connect or initialize MySQL: ${err.message}`);
+      console.error(
+        `FATAL: Failed to connect or initialize MySQL (${config.host}:${config.port || 3306}/${config.database}): [${err.code || 'DB_ERROR'}] ${err.message}`
+      );
       process.exit(1);
     }
   } else {

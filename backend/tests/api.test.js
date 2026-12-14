@@ -8,6 +8,7 @@ const { EventEmitter } = require('node:events');
 
 const app = require('../server');
 const { resetState } = require('../services/libraryStore');
+const { getDataMode, validateDatabaseConfig } = require('../config/db');
 
 /**
  * Invokes the Express application in-process with a lightweight mock req/res pair.
@@ -84,7 +85,10 @@ test('Health check and authentication guard', async () => {
   const health = await dispatch('GET', '/api/health');
   assert.equal(health.status, 200);
   assert.equal(health.body.success, true);
+  assert.equal(health.body.dataMode, 'mock-in-memory');
+  assert.equal(health.body.databaseConfigured, false);
   assert.equal(health.body.databaseConnected, false);
+  assert.equal(health.body.tlsEnabled, false);
 
   const unauthBooks = await dispatch('GET', '/api/books');
   assert.equal(unauthBooks.status, 401);
@@ -248,5 +252,66 @@ test('Issue, availability guard, return, fine payment, and all 6 reports', async
     const rep = await dispatch('GET', `/api/reports/${rType}`, { token });
     assert.equal(rep.status, 200);
     assert.ok(Array.isArray(rep.body.records));
+  }
+});
+
+test('Explicit MySQL mode, TiDB Cloud TLS config, and fail-loud validation', async () => {
+  const savedEnv = { ...process.env };
+  const restoreEnv = () => {
+    for (const k of Object.keys(process.env)) {
+      if (!(k in savedEnv)) delete process.env[k];
+    }
+    Object.assign(process.env, savedEnv);
+  };
+
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.TEST_MYSQL;
+    delete process.env.DATA_MODE;
+    delete process.env.RENDER;
+    delete process.env.DB_SSL;
+    delete process.env.DB_SSL_REJECT_UNAUTHORIZED;
+
+    // 1. TiDB Cloud host + port 4000 enables strict TLSv1.2+ automatically
+    process.env.DB_HOST = 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com';
+    process.env.DB_PORT = '4000';
+    process.env.DB_USER = '2abc.root';
+    process.env.DB_PASSWORD = 'example-password';
+    process.env.DB_NAME = 'smart_library_db';
+
+    assert.equal(getDataMode(), 'mysql');
+    const tidbConfig = validateDatabaseConfig();
+    assert.equal(tidbConfig.host, 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com');
+    assert.equal(tidbConfig.port, 4000);
+    assert.equal(tidbConfig.database, 'smart_library_db');
+    assert.deepEqual(tidbConfig.ssl, {
+      minVersion: 'TLSv1.2',
+      rejectUnauthorized: true
+    });
+
+    // 2. Partial DB config fails loudly instead of silently falling back
+    delete process.env.DB_USER;
+    assert.equal(getDataMode(), 'mysql');
+    assert.throws(() => validateDatabaseConfig(), /missing: DB_USER/i);
+
+    // 3. Localhost DB_HOST on Render fails loudly
+    process.env.RENDER = 'true';
+    process.env.DB_HOST = '127.0.0.1';
+    process.env.DB_USER = 'root';
+    assert.throws(() => validateDatabaseConfig(), /cannot be "127\.0\.0\.1" on Render/i);
+
+    // 4. Health check returns 503 when MySQL mode is active with invalid config
+    process.env.NODE_ENV = 'test';
+    process.env.TEST_MYSQL = 'true';
+    process.env.DATA_MODE = 'mysql';
+    delete process.env.DB_USER;
+    const degradedHealth = await dispatch('GET', '/api/health');
+    assert.equal(degradedHealth.status, 503);
+    assert.equal(degradedHealth.body.success, false);
+    assert.equal(degradedHealth.body.dataMode, 'mysql');
+    assert.equal(degradedHealth.body.databaseConnected, false);
+    assert.match(degradedHealth.body.databaseError, /DB_USER/);
+  } finally {
+    restoreEnv();
   }
 });
