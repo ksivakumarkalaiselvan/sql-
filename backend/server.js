@@ -10,6 +10,7 @@ const apiRoutes = require('./routes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Core middleware
 app.use(cors({
@@ -71,8 +72,8 @@ async function startServer() {
     console.log('MySQL environment variables not set; running in mock-in-memory mode.');
   }
 
-  app.listen(env.port, () => {
-    console.log(`SmartLib API server listening on http://localhost:${env.port}`);
+  app.listen(env.port, '0.0.0.0', () => {
+    console.log(`SmartLib API server listening on http://0.0.0.0:${env.port}`);
   });
 }
 

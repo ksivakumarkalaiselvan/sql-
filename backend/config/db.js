@@ -36,6 +36,7 @@ function getDbConfig() {
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
+    connectTimeout: 8000,
     dateStrings: true,
     decimalNumbers: true,
     allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL
