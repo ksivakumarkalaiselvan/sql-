@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — NSCET CSE</title>
+  <link rel="icon" type="image/png" href="./assets/nscet-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-content animate-slide-up">
+        <div class="toolbar">
+          <div class="toolbar-group" id="report-tabs" style="gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" data-report="total-books">Total Books</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-report="student-borrowing">Student Borrowing</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-report="issued-books">Issued Books</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-report="returned-books">Returned Books</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-report="overdue-books">Overdue Books</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-report="fine-collection">Fine Collection</button>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="print-report-btn">Print</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="report-title">Total Books Report</h3>
+              <p class="card-subtitle" id="report-subtitle"></p>
+            </div>
+            <span class="badge badge-info" id="report-count-badge">0 records</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead id="report-thead"></thead>
+              <tbody id="report-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   NSCET CSE — Champagne Luxe Glassmorphism Design Tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-sans: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  /* Champagne Luxe Core Palette */
+  --bg-primary: #11100E;
+  --bg-secondary: #1B1915;
+  --bg-tertiary: #24211C;
+  --glass-card-bg: rgba(255, 255, 255, 0.055);
+
+  --champagne-gold: #B08D57;
+  --light-champagne: #E8D5A8;
+  --gold-highlight: #D6B77A;
+
+  --text-primary: #FFFDF5;
+  --text-secondary: #A8A29E;
+  --text-muted: #78716C;
+
+  --glass-border: rgba(232, 213, 168, 0.18);
+  --gold-glow: rgba(176, 141, 87, 0.25);
+
+  /* Brand & Accent Mappings */
+  --color-primary: var(--champagne-gold);
+  --color-primary-hover: var(--gold-highlight);
+  --color-primary-light: rgba(176, 141, 87, 0.16);
+  --color-primary-glow: var(--gold-glow);
+
+  --color-secondary: var(--light-champagne);
+  --color-secondary-light: rgba(232, 213, 168, 0.14);
+  --color-accent: var(--gold-highlight);
+
+  /* Semantic Status Colors (High-Contrast Dark Glass) */
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-success-text: #6ee7b7;
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.16);
+  --color-warning-text: #fde68a;
+
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(239, 68, 68, 0.16);
+  --color-danger-text: #fecaca;
+
+  --color-info: #93c5fd;
+  --color-info-bg: rgba(59, 130, 246, 0.16);
+  --color-info-text: #dbeafe;
+
+  /* Neutral & Charcoal Surfaces */
+  --bg-app: var(--bg-primary);
+  --bg-surface: rgba(27, 25, 21, 0.68);
+  --bg-surface-muted: rgba(36, 33, 28, 0.62);
+  --bg-sidebar: rgba(17, 16, 14, 0.78);
+  --bg-sidebar-hover: rgba(232, 213, 168, 0.08);
+  --bg-sidebar-active: rgba(176, 141, 87, 0.2);
+
+  /* Advanced Glassmorphism Tokens */
+  --glass-bg: var(--glass-card-bg);
+  --glass-bg-elevated: rgba(27, 25, 21, 0.62);
+  --glass-bg-strong: rgba(27, 25, 21, 0.76);
+  --glass-bg-modal: rgba(27, 25, 21, 0.88);
+  --glass-bg-input: rgba(17, 16, 14, 0.56);
+  --glass-border-subtle: rgba(232, 213, 168, 0.11);
+  --glass-border-strong: rgba(232, 213, 168, 0.34);
+  --glass-highlight: inset 0 1px 0 rgba(232, 213, 168, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --glass-blur: blur(22px) saturate(155%);
+  --glass-blur-soft: blur(18px) saturate(145%);
+  --glass-blur-heavy: blur(26px) saturate(170%);
+
+  /* Interactive Mouse Coordinates (interpolated via rAF) */
+  --mouse-x: 50%;
+  --mouse-y: 25%;
+
+  /* Text Extensions */
+  --text-inverse: #11100E;
+  --text-sidebar: #D6D3CE;
+  --text-sidebar-muted: var(--text-muted);
+
+  /* Borders & Dividers */
+  --border-color: rgba(232, 213, 168, 0.13);
+  --border-strong: rgba(232, 213, 168, 0.26);
+  --border-sidebar: rgba(232, 213, 168, 0.14);
+
+  /* Layout Dimensions */
+  --sidebar-width: 272px;
+  --topbar-height: 72px;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
+
+  /* Layered Luxury Shadows */
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 10px 28px -6px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 18px 42px -10px rgba(0, 0, 0, 0.58), 0 6px 18px -6px rgba(176, 141, 87, 0.14);
+  --shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.72), 0 10px 30px -8px rgba(176, 141, 87, 0.22);
+  --shadow-primary: 0 10px 28px -4px rgba(176, 141, 87, 0.4), 0 0 0 1px rgba(232, 213, 168, 0.35) inset;
+
+  /* Transitions & Easing Curves */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 520ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index Scale */
+  --z-bg: 0;
+  --z-base: 1;
+  --z-topbar: 30;
+  --z-backdrop: 35;
+  --z-sidebar: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+}

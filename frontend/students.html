@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management — NSCET CSE</title>
+  <link rel="icon" type="image/png" href="./assets/nscet-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-content animate-slide-up">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="student-search" class="form-control" placeholder="Search by ID, name, register no., department, or email..." />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="add-student-btn">
+            + Register Student
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Registered Students</h3>
+              <p class="card-subtitle" id="students-count-label">Loading students...</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Name</th>
+                  <th>Register Number</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Email</th>
+                  <th>Phone Number</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-backdrop" id="student-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+      <div class="modal-header">
+        <h3 id="student-modal-title">Register Student</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-student-modal aria-label="Close">&times;</button>
+      </div>
+      <form id="student-form">
+        <div class="modal-body">
+          <input type="hidden" id="student-id" />
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label" for="student-name">Full Name <span class="required">*</span></label>
+              <input type="text" id="student-name" class="form-control" placeholder="Student full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="student-reg">Register Number <span class="required">*</span></label>
+              <input type="text" id="student-reg" class="form-control" placeholder="REG2025CS001" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="student-department">Department <span class="required">*</span></label>
+              <input type="text" id="student-department" class="form-control" placeholder="e.g. Computer Science" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="student-year">Year <span class="required">*</span></label>
+              <select id="student-year" class="form-control" required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="student-phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="student-phone" class="form-control" placeholder="9876543210" required />
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="student-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="student-email" class="form-control" placeholder="student@college.edu" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-student-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Borrowing History Modal -->
+  <div class="modal-backdrop" id="history-modal">
+    <div class="modal-dialog" style="max-width: 720px;" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-header">
+        <h3 id="history-modal-title">Borrowing History</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-history-modal aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-subtitle mb-16" id="history-student-meta"></p>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Book</th>
+                <th>Issued</th>
+                <th>Due</th>
+                <th>Returned</th>
+                <th>Status</th>
+                <th>Fine</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-history-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/students.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — NSCET CSE</title>
+  <link rel="icon" type="image/png" href="./assets/nscet-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-content animate-slide-up">
+        <!-- KPI Summary Cards -->
+        <section class="stats-grid" id="dashboard-stats"></section>
+
+        <section class="grid-2">
+          <!-- Recent Activities -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Activities</h3>
+                <p class="card-subtitle">Latest catalog, circulation, and fine events</p>
+              </div>
+              <a href="./reports.html" class="btn btn-secondary btn-sm">View Reports</a>
+            </div>
+            <div class="card-body" id="recent-activities"></div>
+          </div>
+
+          <!-- Overdue Attention List + Quick Actions -->
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Quick Actions</h3>
+                  <p class="card-subtitle">Jump straight into daily library operations</p>
+                </div>
+              </div>
+              <div class="card-body" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="./issue-books.html" class="btn btn-primary">Issue a Book</a>
+                <a href="./return-books.html" class="btn btn-secondary">Process Return</a>
+                <a href="./books.html" class="btn btn-secondary">Add Book</a>
+                <a href="./students.html" class="btn btn-secondary">Register Student</a>
+                <a href="./fines.html" class="btn btn-secondary">Collect Fines</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Overdue Books Alert</h3>
+                  <p class="card-subtitle">Books currently past their scheduled due date</p>
+                </div>
+                <a href="./return-books.html" class="btn btn-secondary btn-sm">Handle Returns</a>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Book</th>
+                      <th>Student</th>
+                      <th>Overdue</th>
+                      <th>Est. Fine</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-overdue-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

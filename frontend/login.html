@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sign In — NSCET CSE</title>
+  <link rel="icon" type="image/png" href="./assets/nscet-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="auth-crest-banner">
+      <img src="./assets/nscet-logo.png" alt="Nadar Saraswathi College of Engineering &amp; Technology" />
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
+      <div class="brand-lockup">
+        <div>
+          <strong>NSCET CSE</strong>
+          <span>Administrator Portal</span>
+        </div>
+      </div>
+      <span class="auth-campus-tag">Library Suite</span>
+    </div>
+
+    <h1 class="auth-heading">
+      Welcome back
+    </h1>
+    <p class="auth-subtitle">
+      Sign in to manage library books, student circulation, fines, and reports.
+    </p>
+
+    <form id="login-form" novalidate style="display: flex; flex-direction: column; gap: 15px;">
+      <div class="form-group">
+        <label class="form-label" for="username">Username or Email <span class="required">*</span></label>
+        <input
+          type="text"
+          id="username"
+          class="form-control"
+          placeholder="admin"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password <span class="required">*</span></label>
+        <div style="position: relative;">
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            style="padding-right: 72px;"
+            required
+          />
+          <button
+            type="button"
+            id="toggle-password"
+            class="btn btn-ghost btn-sm"
+            style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 0.75rem;"
+          >
+            Show
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%; padding: 11px 16px; margin-top: 4px;">
+        Sign In to Dashboard
+      </button>
+    </form>
+  </main>
+
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>

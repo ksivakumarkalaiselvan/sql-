@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Issue Books — NSCET CSE</title>
+  <link rel="icon" type="image/png" href="./assets/nscet-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page-content animate-slide-up">
+        <div class="grid-2" style="grid-template-columns: minmax(300px, 0.9fr) 1.4fr; align-items: start;">
+          <!-- Issue Book Form -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Issue a Book</h3>
+                <p class="card-subtitle">Checks live availability before issuing</p>
+              </div>
+            </div>
+            <form id="issue-form" class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="form-group">
+                <label class="form-label" for="issue-student">Select Student <span class="required">*</span></label>
+                <select id="issue-student" class="form-control" required></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="issue-book">Select Book <span class="required">*</span></label>
+                <select id="issue-book" class="form-control" required></select>
+                <span class="form-hint" id="book-availability-hint">Select a book to inspect stock availability.</span>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="issue-date">Issue Date <span class="required">*</span></label>
+                  <input type="date" id="issue-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="due-date">Due Date <span class="required">*</span></label>
+                  <input type="date" id="due-date" class="form-control" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="issue-submit-btn">
+                Issue Book to Student
+              </button>
+            </form>
+          </section>
+
+          <!-- Borrowing History Table -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Borrowing History</h3>
+                <p class="card-subtitle">All active and past book issues</p>
+              </div>
+              <div class="search-box" style="max-width: 260px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="issue-search" class="form-control" placeholder="Search student or book..." />
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Issue ID</th>
+                    <th>Student</th>
+                    <th>Book</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="issues-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/issue-books.js"></script>
+</body>
+</html>
