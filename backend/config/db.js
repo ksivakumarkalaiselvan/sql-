@@ -27,6 +27,11 @@ function getDbConfig() {
     return null;
   }
 
+  // On Render, localhost/127.0.0.1 cannot host a local MySQL daemon; fall back to in-memory mode
+  if (process.env.RENDER && (host === '127.0.0.1' || host === 'localhost')) {
+    return null;
+  }
+
   return {
     host,
     ...(port ? { port } : {}),
@@ -39,6 +44,7 @@ function getDbConfig() {
     connectTimeout: 8000,
     dateStrings: true,
     decimalNumbers: true,
+    ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {}),
     allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL
       ? process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true'
       : (host === '127.0.0.1' || host === 'localhost')
